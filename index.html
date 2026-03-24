@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔮 神秘星靈占卜</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- 首頁區塊 -->
+        <div id="intro-section" class="section active">
+            <h1 class="title">✨ 神秘星靈占卜 ✨</h1>
+            <p class="subtitle">傾聽星辰的耳語，揭示您近期的運勢走向……</p>
+            <div class="crystal-ball">🔮</div>
+            <button id="start-btn" class="magical-btn">開始占卜</button>
+        </div>
+
+        <!-- 占卜過渡區塊 -->
+        <div id="loading-section" class="section">
+            <h2 class="loading-text">星辰運轉中...</h2>
+            <div class="spinner"></div>
+            <p class="subtitle">正在為您祈求命運的指引</p>
+        </div>
+
+        <!-- 結果區塊 -->
+        <div id="result-section" class="section">
+            <h2 class="result-type" id="result-type">大吉</h2>
+            <p class="result-desc" id="result-desc">說明文字</p>
+            
+            <div class="aspect-cards">
+                <div class="aspect-card">
+                    <h3>💼 工作</h3>
+                    <p id="result-work">內容</p>
+                </div>
+                <div class="aspect-card">
+                    <h3>📚 學業</h3>
+                    <p id="result-study">內容</p>
+                </div>
+                <div class="aspect-card">
+                    <h3>❤️ 愛情</h3>
+                    <p id="result-love">內容</p>
+                </div>
+                <div class="aspect-card">
+                    <h3>🪙 金錢</h3>
+                    <p id="result-money">內容</p>
+                </div>
+            </div>
+
+            <div class="quote-box">
+                <span class="quote-mark">❝</span>
+                <p id="result-quote" class="quote-text">結語</p>
+                <span class="quote-mark">❞</span>
+            </div>
+
+            <button id="retry-btn" class="magical-btn outline">重整星象，再來一次</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+:root {
+    --bg-color-start: #0f172a;
+    --bg-color-end: #312e81;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --gold: #fbbf24;
+    --gold-hover: #f59e0b;
+    --card-bg: rgba(30, 41, 59, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Noto Sans TC', sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, var(--bg-color-start), var(--bg-color-end));
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background-attachment: fixed;
+}
+
+.container {
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 20px;
+    width: 100%;
+    max-width: 500px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.section {
+    display: none;
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.section.active {
+    display: block;
+}
+
+.title {
+    color: var(--gold);
+    font-size: 2rem;
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px rgba(251, 191, 36, 0.5);
+}
+
+.subtitle {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 30px;
+}
+
+.crystal-ball {
+    font-size: 5rem;
+    margin: 30px 0;
+    animation: float 3s ease-in-out infinite;
+    display: inline-block;
+}
+
+.magical-btn {
+    background: linear-gradient(45deg, var(--gold), #d97706);
+    color: #1e293b;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(251, 191, 36, 0.4);
+}
+
+.magical-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.6);
+}
+
+.magical-btn.outline {
+    background: transparent;
+    color: var(--gold);
+    border: 2px solid var(--gold);
+    margin-top: 10px;
+}
+
+.magical-btn.outline:hover {
+    background: rgba(251, 191, 36, 0.1);
+    transform: translateY(-2px);
+}
+
+/* Loading Animation */
+.loading-text {
+    color: var(--gold);
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid rgba(251, 191, 36, 0.3);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    margin: 0 auto 30px;
+    animation: spin 1s linear infinite;
+}
+
+/* Result Styles */
+.result-type {
+    font-size: 2.5rem;
+    color: var(--gold);
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(251, 191, 36, 0.7);
+}
+
+.result-desc {
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+    padding: 0 10px;
+    color: #e2e8f0;
+}
+
+.aspect-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.aspect-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+    transition: transform 0.3s ease;
+}
+
+.aspect-card:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.aspect-card h3 {
+    font-size: 1rem;
+    color: var(--gold);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.aspect-card p {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.quote-box {
+    margin: 30px 0;
+    padding: 20px;
+    background: rgba(251, 191, 36, 0.05);
+    border-radius: 15px;
+    position: relative;
+    border: 1px dashed rgba(251, 191, 36, 0.3);
+}
+
+.quote-mark {
+    position: absolute;
+    color: rgba(251, 191, 36, 0.2);
+    font-size: 3rem;
+    font-family: serif;
+    line-height: 1;
+}
+
+.quote-mark:first-child {
+    top: -5px;
+    left: 10px;
+}
+
+.quote-mark:last-child {
+    bottom: -35px;
+    right: 10px;
+}
+
+.quote-text {
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: var(--gold);
+    font-style: italic;
+    position: relative;
+    z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .aspect-cards {
+        grid-template-columns: 1fr;
+    }
+    .title {
+        font-size: 1.8rem;
+    }
+    .result-type {
+        font-size: 2.2rem;
+    }
+}
